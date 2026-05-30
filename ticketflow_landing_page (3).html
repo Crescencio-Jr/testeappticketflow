@@ -1,0 +1,1505 @@
+<!--
+====================================================
+TICKETFLOW LANDING PAGE
+====================================================
+
+ESTRUTURA PARA GITHUB
+
+Crie um repositório com os seguintes arquivos:
+
+/
+├── index.html
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   └── img/
+│       └── logo.png
+
+====================================================
+COMO PUBLICAR NO GITHUB PAGES
+====================================================
+
+1. Crie um repositório no GitHub
+2. Faça upload do arquivo index.html
+3. Vá em:
+   Settings > Pages
+4. Em Branch selecione:
+   main
+5. Clique em Save
+6. Seu site ficará online em:
+   https://SEUUSUARIO.github.io/NOME-DO-REPOSITORIO
+
+====================================================
+COMO HOSPEDAR DOMÍNIO PERSONALIZADO
+====================================================
+
+No Cloudflare:
+
+Tipo: CNAME
+Nome: www
+Conteúdo: SEUUSUARIO.github.io
+
+Depois no GitHub Pages:
+
+Custom Domain:
+www.seudominio.com.br
+
+====================================================
+TECNOLOGIAS UTILIZADAS
+====================================================
+
+- HTML5
+- CSS3
+- JavaScript
+- Responsivo
+- SEO Básico
+- Layout SaaS Premium
+
+====================================================
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketFlow | Seu suporte em movimento</title>
+  <meta name="description" content="TicketFlow é uma plataforma para abertura, acompanhamento e gestão de chamados de TI e suporte técnico." />
+
+  <style>
+    :root {
+      --bg-main: #020817;
+      --bg-secondary: #061126;
+      --bg-card: rgba(6, 18, 43, 0.82);
+      --blue: #006bff;
+      --blue-light: #11a0ff;
+      --text-main: #ffffff;
+      --text-muted: #b8c6dc;
+      --border: rgba(70, 132, 255, 0.28);
+      --green: #25d366;
+      --shadow: 0 24px 80px rgba(0, 65, 255, 0.35);
+      --radius: 22px;
+      --max-width: 1280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* TOPO */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 8, 23, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-content {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 250px;
+    }
+
+    .brand-mark {
+      width: 72px;
+      height: 42px;
+      position: relative;
+    }
+
+    .brand-mark span {
+      display: block;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--blue-light), var(--blue));
+      margin-bottom: 6px;
+    }
+
+    .brand-mark span:nth-child(1) { width: 68px; }
+    .brand-mark span:nth-child(2) { width: 54px; margin-left: 10px; }
+    .brand-mark span:nth-child(3) { width: 38px; margin-left: 22px; }
+
+    .brand-title {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .brand-title strong {
+      color: var(--blue-light);
+    }
+
+    .brand-subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .brand-subtitle strong {
+      color: var(--blue-light);
+      font-weight: 600;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 15px;
+      color: #eef4ff;
+    }
+
+    .menu a {
+      position: relative;
+      opacity: 0.9;
+      transition: 0.25s ease;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: var(--blue-light);
+      opacity: 1;
+    }
+
+    .menu a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -12px;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      box-shadow: 0 0 15px var(--blue-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #0046ff);
+      box-shadow: 0 14px 35px rgba(0, 94, 255, 0.42);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 45px rgba(0, 94, 255, 0.55);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue-light);
+      background: rgba(0, 107, 255, 0.16);
+    }
+
+    .mobile-button {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 88px);
+      padding: 54px 0 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 35%, rgba(0, 107, 255, 0.32), transparent 34%),
+        linear-gradient(135deg, #020817 0%, #041532 50%, #020817 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 0%, transparent 42%, rgba(0, 136, 255, 0.16) 43%, transparent 46%),
+        repeating-linear-gradient(115deg, transparent 0 38px, rgba(18, 120, 255, 0.08) 39px 40px);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy h1 span {
+      color: var(--blue);
+      display: block;
+    }
+
+    .divider {
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy p {
+      max-width: 540px;
+      color: #f0f5ff;
+      font-size: 22px;
+      line-height: 1.45;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      max-width: 610px;
+    }
+
+    .feature-item {
+      min-height: 94px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      color: #eef4ff;
+      font-size: 13px;
+    }
+
+    .feature-item:last-child {
+      border-right: none;
+    }
+
+    .feature-icon {
+      font-size: 34px;
+      color: var(--blue-light);
+      text-shadow: 0 0 18px rgba(0, 136, 255, 0.8);
+    }
+
+    /* NOTEBOOK */
+    .notebook-wrap {
+      position: relative;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .notebook {
+      width: min(100%, 620px);
+      transform: rotate(-2deg) skewX(-2deg);
+      filter: drop-shadow(0 40px 70px rgba(0, 0, 0, 0.65));
+    }
+
+    .notebook-screen {
+      background: linear-gradient(145deg, #111827, #030711);
+      border: 3px solid #687386;
+      border-radius: 22px 22px 8px 8px;
+      padding: 16px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .dashboard {
+      background: #061126;
+      border-radius: 12px;
+      min-height: 340px;
+      padding: 18px;
+      color: white;
+      border: 1px solid rgba(45, 130, 255, 0.18);
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .dash-logo {
+      color: white;
+      font-weight: 800;
+    }
+
+    .dash-logo span {
+      color: var(--blue-light);
+    }
+
+    .dash-icons {
+      display: flex;
+      gap: 10px;
+      color: var(--blue-light);
+    }
+
+    .hello {
+      margin-bottom: 16px;
+    }
+
+    .hello strong {
+      font-size: 19px;
+    }
+
+    .hello p {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 7px;
+    }
+
+    .metric strong {
+      font-size: 24px;
+      color: var(--blue-light);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr;
+      gap: 12px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .panel h4 {
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #e9f1ff;
+    }
+
+    .ticket-line {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .status-blue { color: var(--blue-light); }
+    .status-orange { color: #ffbc42; }
+    .status-green { color: #3ef08f; }
+
+    .quick-list {
+      display: grid;
+      gap: 10px;
+      font-size: 12px;
+      color: #dce8ff;
+    }
+
+    .notebook-base {
+      height: 34px;
+      background: linear-gradient(180deg, #778398, #2e3748);
+      border-radius: 0 0 44px 44px;
+      margin: -2px auto 0;
+      width: 92%;
+      box-shadow: inset 0 4px 18px rgba(255,255,255,0.18);
+    }
+
+    /* COMERCIAL */
+    .commercial-card {
+      position: relative;
+      z-index: 3;
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      align-items: center;
+      gap: 28px;
+      padding: 25px 42px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(4, 16, 38, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .commercial-box:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 120px;
+    }
+
+    .commercial-title {
+      color: var(--blue-light);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      color: #ffffff;
+      font-size: 18px;
+    }
+
+    .whatsapp,
+    .site-icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+
+    .whatsapp { background: var(--green); }
+    .site-icon { background: var(--blue); }
+
+    .person {
+      color: var(--blue-light);
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    .commercial-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .commercial-logo .brand-title {
+      font-size: clamp(38px, 4vw, 58px);
+    }
+
+    .commercial-logo .brand-subtitle {
+      font-size: 20px;
+      margin-top: 8px;
+    }
+
+    .commercial-text {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .device-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: inset 0 0 20px rgba(0, 107, 255, 0.22);
+    }
+
+    .commercial-text h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .commercial-text p {
+      color: #dbe7ff;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    /* SEÇÕES */
+    .section {
+      padding: 82px 0;
+      background: #030b1d;
+    }
+
+    .section:nth-of-type(even) {
+      background: #061126;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title span {
+      color: var(--blue-light);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-top: 10px;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      max-width: 720px;
+      margin: 16px auto 0;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(17, 160, 255, 0.65);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(0, 107, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: 0 0 22px rgba(0, 107, 255, 0.8);
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+        /* PREÇOS */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(6,18,43,0.95), rgba(2,8,23,0.98));
+      border: 1px solid rgba(17,160,255,0.25);
+      border-radius: 24px;
+      padding: 34px 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      transition: 0.3s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(17,160,255,0.7);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 18px;
+      right: -40px;
+      background: linear-gradient(135deg, #00d26a, #00a84f);
+      color: white;
+      padding: 8px 50px;
+      font-size: 12px;
+      font-weight: 800;
+      transform: rotate(35deg);
+      letter-spacing: 1px;
+      box-shadow: 0 8px 24px rgba(0,210,106,0.35);
+    }
+
+    .pricing-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .pricing-users {
+      color: var(--blue-light);
+      font-size: 15px;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #7f8ea8;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .new-price {
+      font-size: 54px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .new-price span {
+      font-size: 22px;
+      color: var(--blue-light);
+    }
+
+    .pricing-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .pricing-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-list span {
+      color: #dbe7ff;
+      font-size: 14px;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .pricing-list span::before {
+      content: '✔';
+      color: #00d26a;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    .cta {
+      padding: 70px 0;
+      background:
+        radial-gradient(circle at center, rgba(0,107,255,0.28), transparent 45%),
+        #020817;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    /* RODAPÉ */
+        .contact-form {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 42px;
+      border-radius: 24px;
+      border: 1px solid rgba(17,160,255,0.22);
+      background: rgba(255,255,255,0.03);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+      grid-column: 1 / -1;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(17,160,255,0.7);
+      box-shadow: 0 0 0 4px rgba(17,160,255,0.12);
+    }
+
+    .footer {
+
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: #020817;
+      padding: 28px 0;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+        .footer-contacts {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #dbe7ff;
+    }
+
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.25s ease;
+    }
+
+    .footer-contact-link:hover {
+      border-color: rgba(17,160,255,0.55);
+      background: rgba(17,160,255,0.08);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(0,107,255,0.22);
+      color: white;
+      font-weight: 800;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 1100px) {
+      .menu {
+        display: none;
+      }
+
+      .mobile-button {
+        display: block;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .notebook-wrap {
+        min-height: auto;
+      }
+
+      .commercial-card {
+        grid-template-columns: 1fr;
+      }
+
+      .commercial-box:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding-bottom: 24px;
+      }
+
+      .cards-grid,
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .header-content {
+        height: 78px;
+      }
+
+      .brand {
+        min-width: auto;
+      }
+
+      .brand-mark {
+        width: 54px;
+        transform: scale(0.8);
+        transform-origin: left center;
+      }
+
+      .brand-title {
+        font-size: 24px;
+      }
+
+      .brand-subtitle {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero-copy h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero-copy p {
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .feature-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .feature-item {
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.035);
+      }
+
+      .notebook {
+        transform: none;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-line {
+        grid-template-columns: 1fr;
+      }
+
+      .commercial-card {
+        padding: 24px;
+      }
+
+      .commercial-text {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content,
+      .footer-links {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="#inicio" class="brand" aria-label="TicketFlow início">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <div class="brand-title">Ticket<strong>Flow</strong></div>
+          <div class="brand-subtitle">Seu suporte <strong>em movimento.</strong></div>
+        </div>
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#inicio" class="active">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="https://app.souticketflow.com.br/index.php?a=add" target="_blank" rel="noopener">
+        🎧 Abrir chamado
+      </a>
+
+      <button class="mobile-button" id="mobileButton" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1>Seu suporte, <span>em movimento.</span></h1>
+            <div class="divider"></div>
+            <p>
+              O TicketFlow é uma plataforma completa para abertura,
+              acompanhamento e gestão de chamados de TI e suporte técnico.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://app.souticketflow.com.br/index.php?a=add" target="_blank" rel="noopener">✈️ Abrir chamado</a>
+              <a class="btn btn-outline" href="https://app.souticketflow.com.br/ticket.php" target="_blank" rel="noopener">📄 Acompanhar chamado</a>
+            </div>
+
+            <div class="feature-row" id="recursos">
+              <div class="feature-item">
+                <div class="feature-icon">🎧</div>
+                <span>Suporte rápido<br />e eficiente</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <span>Acompanhamento<br />em tempo real</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <span>Gestão<br />inteligente</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🖨️</div>
+                <span>Impressoras<br />e ativos de TI</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <span>Segurança e<br />confiabilidade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notebook-wrap" aria-label="Demonstração do painel TicketFlow">
+            <div class="notebook">
+              <div class="notebook-screen">
+                <div class="dashboard">
+                  <div class="dashboard-top">
+                    <div class="dash-logo">Ticket<span>Flow</span></div>
+                    <div class="dash-icons">🔔 👤</div>
+                  </div>
+
+                  <div class="hello">
+                    <strong>Olá, equipe!</strong>
+                    <p>Acompanhe seus chamados e mantenha tudo em movimento.</p>
+                  </div>
+
+                  <div class="metrics">
+                    <div class="metric"><span>Novos chamados</span><strong>24</strong></div>
+                    <div class="metric"><span>Em andamento</span><strong>18</strong></div>
+                    <div class="metric"><span>Aguardando</span><strong>12</strong></div>
+                    <div class="metric"><span>Concluídos</span><strong>153</strong></div>
+                  </div>
+
+                  <div class="dash-grid">
+                    <div class="panel">
+                      <h4>Chamados recentes</h4>
+                      <div class="ticket-line"><span>Impressora não está imprimindo</span><span class="status-blue">Em andamento</span><span>Hoje, 09:23</span></div>
+                      <div class="ticket-line"><span>Erro no acesso ao sistema</span><span class="status-orange">Aguardando usuário</span><span>Hoje, 09:15</span></div>
+                      <div class="ticket-line"><span>Troca de toner - Impressora 02</span><span class="status-green">Concluído</span><span>Hoje, 08:42</span></div>
+                      <div class="ticket-line"><span>Instalação de software</span><span class="status-blue">Em andamento</span><span>Hoje, 08:30</span></div>
+                    </div>
+
+                    <div class="panel">
+                      <h4>Ações rápidas</h4>
+                      <div class="quick-list">
+                        <span>📝 Novo chamado</span>
+                        <span>📌 Meus chamados</span>
+                        <span>📚 Base de conhecimento</span>
+                        <span>💻 Ativos de TI</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="notebook-base"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="commercial-card" id="contato">
+          <div class="commercial-logo" style="width:100%;">
+            <div class="brand-title">Ticket<strong>Flow</strong></div>
+            <div class="brand-subtitle">Seu suporte <strong>em movimento.</strong></div>
+            <div class="divider" style="margin: 14px auto 24px;"></div>
+
+            <div class="commercial-text" style="max-width: 760px; margin: 0 auto;">
+              <div class="device-icon">💬</div>
+              <div>
+                <h3>Fale no WhatsApp com nossa equipe</h3>
+                <p>
+                  Tire dúvidas, solicite uma demonstração ou conheça nossos planos.
+                  Atendimento rápido e especializado.
+                </p>
+
+                <a href="https://wa.me/5531992200062" target="_blank" class="btn btn-primary" style="margin-top: 18px;">
+                  💬 Falar no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <span>Sobre a plataforma</span>
+          <h2>Gestão de chamados simples, rápida e profissional</h2>
+          <p>
+            O TicketFlow ajuda empresas a organizar solicitações, reduzir atendimentos perdidos no WhatsApp
+            e acompanhar tudo com mais clareza, histórico e controle.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Centralização</h3>
+            <p>Todos os chamados ficam registrados em um único ambiente, com histórico, status e responsáveis.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Agilidade</h3>
+            <p>O usuário abre a solicitação, acompanha o andamento e recebe retorno com mais rapidez.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📈</div>
+            <h3>Gestão</h3>
+            <p>Tenha visão de volume, prioridade, pendências, produtividade e chamados concluídos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solucoes">
+      <div class="container">
+        <div class="section-title">
+          <span>Soluções</span>
+          <h2>Feito para Helpdesk, gestão de chamados e controle de SLA</h2>
+          <p>
+            Ideal para empresas que precisam organizar chamados helpdesk, controlar prazos de atendimento,
+            acompanhar SLAs e gerenciar equipes de suporte com mais eficiência.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Chamados Helpdesk</h3>
+            <p>Abertura, classificação e acompanhamento de incidentes, solicitações e atendimentos internos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖨️</div>
+            <h3>Gestão de chamados</h3>
+            <p>Centralize todos os chamados em uma única plataforma, com histórico, status, prioridade e responsáveis.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3>Controle de SLA e equipes</h3>
+            <p>Acompanhe prazos, desempenho, filas de atendimento e produtividade das equipes em tempo real.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precos">
+      <div class="container">
+        <div class="section-title">
+          <span>Preços</span>
+          <h2>Planos promocionais TicketFlow</h2>
+          <p>
+            Estruture seu atendimento com planos completos para helpdesk, SLA,
+            gestão de chamados e equipes técnicas.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-badge">PROMOCIONAL</div>
+            <div class="pricing-title">🟢 Plano Normal</div>
+            <div class="pricing-users">👥 De 5 até 10 usuários</div>
+
+            <div class="old-price">De R$ 499</div>
+            <div class="new-price">R$ 299<span>/mês</span></div>
+            <div class="pricing-sub">Ideal para pequenas empresas e escritórios.</div>
+
+            <div class="pricing-list">
+              <span>Equipe N1, N2, N3 e operacional</span>
+              <span>Portal de chamados online</span>
+              <span>Controle de SLA</span>
+              <span>Abertura ilimitada de chamados</span>
+              <span>Dashboard básico</span>
+              <span>Histórico de atendimentos</span>
+              <span>Atendimento remoto</span>
+              <span>Monitoramento operacional</span>
+              <span>Servidor individual por empresa</span>
+              <span>Ambiente seguro em nuvem</span>
+            </div>
+
+            <a href="https://wa.me/5531992200062" target="_blank" class="btn btn-primary">Contratar plano</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-badge">PROMOCIONAL</div>
+            <div class="pricing-title">🔵 Plano Plus</div>
+            <div class="pricing-users">👥 De 11 até 25 usuários</div>
+
+            <div class="old-price">De R$ 699</div>
+            <div class="new-price">R$ 499<span>/mês</span></div>
+            <div class="pricing-sub">Gestão avançada para empresas em crescimento.</div>
+
+            <div class="pricing-list">
+              <span>Tudo do Plano Normal +</span>
+              <span>Relatórios gerenciais</span>
+              <span>Gestão avançada de SLA</span>
+              <span>Controle de prioridades</span>
+              <span>Automação de chamados</span>
+              <span>Controle por departamentos</span>
+              <span>Dashboard avançado</span>
+              <span>Controle de ativos</span>
+              <span>Integração por e-mail</span>
+              <span>Backups automatizados</span>
+            </div>
+
+            <a href="https://wa.me/5531992200062" target="_blank" class="btn btn-primary">Contratar plano</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-badge">PROMOCIONAL</div>
+            <div class="pricing-title">🔴 Plano Advanced</div>
+            <div class="pricing-users">👥 De 26 até 99 usuários</div>
+
+            <div class="old-price">De R$ 1.220</div>
+            <div class="new-price">R$ 699<span>/mês</span></div>
+            <div class="pricing-sub">Estrutura corporativa avançada e personalizada.</div>
+
+            <div class="pricing-list">
+              <span>Tudo do Plano Plus +</span>
+              <span>Gestão completa de TI</span>
+              <span>Monitoramento proativo</span>
+              <span>Gestão patrimonial</span>
+              <span>Gestão de contratos</span>
+              <span>Relatórios executivos</span>
+              <span>Gestão de impressão com NDD</span>
+              <span>Logística de suprimentos</span>
+              <span>Ambiente corporativo dedicado</span>
+              <span>Monitoramento contínuo da plataforma</span>
+            </div>
+
+            <a href="https://wa.me/5531992200062" target="_blank" class="btn btn-primary">Contratar plano</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-title">
+          <span>Como funciona</span>
+          <h2>Do chamado à solução em poucos passos</h2>
+          <p>Fluxo objetivo para melhorar a comunicação entre usuário, suporte e gestão.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Usuário abre</h3>
+            <p>O cliente registra a solicitação pelo portal, informando o problema e os detalhes.</p>
+          </div>
+          <div class="step">
+            <h3>Equipe recebe</h3>
+            <p>O chamado entra na fila de atendimento e pode ser classificado por prioridade.</p>
+          </div>
+          <div class="step">
+            <h3>Suporte executa</h3>
+            <p>O técnico acompanha, atualiza status, registra ações e mantém o histórico.</p>
+          </div>
+          <div class="step">
+            <h3>Gestão acompanha</h3>
+            <p>A empresa visualiza produtividade, prazos, gargalos e chamados concluídos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mensagem">
+      <div class="container">
+        <div class="section-title">
+          <span>Contato</span>
+          <h2>Envie sua mensagem para nós</h2>
+          <p>
+            Nossa equipe está pronta para atender sua empresa e apresentar a melhor solução para gestão de chamados.
+          </p>
+        </div>
+
+        <form class="contact-form">
+          <div class="contact-grid">
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu e-mail" required>
+            <input type="text" placeholder="Empresa">
+            <input type="text" placeholder="Telefone ou WhatsApp">
+            <textarea placeholder="Digite sua mensagem..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 24px; width: 100%;">
+            ✉️ Enviar mensagem
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Fale no WhatsApp com nossa equipe</h2>
+        <p>
+          Solicite uma apresentação da plataforma TicketFlow e descubra como organizar chamados, SLA, equipes e atendimento técnico da sua empresa.
+        </p>
+        <a class="btn btn-primary" href="https://app.souticketflow.com.br/index.php?a=add" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <p>© 2026 TicketFlow. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="https://wa.me/5531992200062" target="_blank" class="footer-contact-link">
+          💬 Junior
+        </a>
+
+        <a href="https://wa.me/5561995264129" target="_blank" class="footer-contact-link">
+          💬 Marcos
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileButton = document.getElementById('mobileButton');
+    const menu = document.querySelector('.menu');
+
+    mobileButton.addEventListener('click', () => {
+      const isOpen = menu.style.display === 'flex';
+      menu.style.display = isOpen ? 'none' : 'flex';
+      menu.style.position = 'absolute';
+      menu.style.top = '78px';
+      menu.style.left = '14px';
+      menu.style.right = '14px';
+      menu.style.flexDirection = 'column';
+      menu.style.alignItems = 'flex-start';
+      menu.style.padding = '22px';
+      menu.style.borderRadius = '18px';
+      menu.style.background = 'rgba(2, 8, 23, 0.96)';
+      menu.style.border = '1px solid rgba(70, 132, 255, 0.28)';
+    });
+  </script>
+</body>
+</html>
